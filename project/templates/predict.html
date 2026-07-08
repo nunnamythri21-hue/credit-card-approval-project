@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Check Eligibility - Credit Card Approval Predictor{% endblock %}
+{% block content %}
+
+<h1>Credit Card Eligibility Check</h1>
+<p class="subtitle">Enter the applicant's details below to get an instant prediction.</p>
+
+{% if error %}
+<div class="alert error">{{ error }}</div>
+{% endif %}
+
+<div class="predict-layout">
+    <form method="POST" action="{{ url_for('predict') }}" class="predict-form">
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Gender</label>
+                <select name="Gender" required>
+                    {% for opt in options.Gender %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Age (years)</label>
+                <input type="number" name="Age_Years" min="18" max="100" value="30" required>
+            </div>
+
+            <div class="form-group">
+                <label>Annual Income ($)</label>
+                <input type="number" step="0.01" name="Annual_Income" min="0" value="50000" required>
+            </div>
+
+            <div class="form-group">
+                <label>Income Type</label>
+                <select name="Income_Type" required>
+                    {% for opt in options.Income_Type %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Employment Duration (years)</label>
+                <input type="number" name="Employment_Years" min="0" max="50" value="5" required>
+            </div>
+
+            <div class="form-group">
+                <label>Education Level</label>
+                <select name="Education_Level" required>
+                    {% for opt in options.Education_Level %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Family Status</label>
+                <select name="Family_Status" required>
+                    {% for opt in options.Family_Status %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Housing Type</label>
+                <select name="Housing_Type" required>
+                    {% for opt in options.Housing_Type %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Children Count</label>
+                <input type="number" name="Children_Count" min="0" max="10" value="0" required>
+            </div>
+
+            <div class="form-group">
+                <label>Family Size</label>
+                <input type="number" name="Family_Size" min="1" max="15" value="2" required>
+            </div>
+
+            <div class="form-group">
+                <label>Owns a Car?</label>
+                <select name="Own_Car" required>
+                    {% for opt in options.Own_Car %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Owns Real Estate?</label>
+                <select name="Own_Realty" required>
+                    {% for opt in options.Own_Realty %}<option value="{{ opt }}">{{ opt }}</option>{% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label><input type="checkbox" name="Has_Work_Phone" value="1"> Has Work Phone</label>
+            </div>
+            <div class="form-group checkbox-group">
+                <label><input type="checkbox" name="Has_Phone" value="1"> Has Phone</label>
+            </div>
+            <div class="form-group checkbox-group">
+                <label><input type="checkbox" name="Has_Email" value="1"> Has Email</label>
+            </div>
+
+            <div class="form-group">
+                <label>Past-Due Payment History?</label>
+                <select name="Has_Past_Due_History" required>
+                    <option value="no">No past-due history</option>
+                    <option value="yes">Has past-due history (60+ days)</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="cta-button submit-btn">Predict Approval</button>
+    </form>
+
+    {% if result %}
+    <div class="result-card {{ 'approved' if result.decision == 'Approved' else 'rejected' }}">
+        <h2>{{ '✅ Approved' if result.decision == 'Approved' else '❌ Rejected' }}</h2>
+        {% if result.confidence is not none %}
+        <p class="confidence">Model confidence: <strong>{{ result.confidence }}%</strong></p>
+        {% endif %}
+        <table class="summary-table">
+            {% for k, v in result.applicant_summary.items() %}
+            <tr><td>{{ k }}</td><td>{{ v }}</td></tr>
+            {% endfor %}
+        </table>
+        <p class="timestamp">Predicted at {{ result.timestamp }}</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

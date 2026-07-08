@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Prediction History{% endblock %}
+{% block content %}
+
+<h1>Prediction History</h1>
+<p class="subtitle">Your last {{ history|length }} predictions from this session.</p>
+
+{% if history|length == 0 %}
+<p>No predictions yet. <a href="{{ url_for('predict') }}">Make your first prediction →</a></p>
+{% else %}
+<a href="{{ url_for('clear_history') }}" class="clear-link">Clear History</a>
+<table class="history-table">
+    <thead>
+        <tr>
+            <th>Timestamp</th>
+            <th>Decision</th>
+            <th>Confidence</th>
+            <th>Income Type</th>
+            <th>Annual Income</th>
+            <th>Employment (yrs)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in history %}
+        <tr class="{{ 'approved-row' if item.decision == 'Approved' else 'rejected-row' }}">
+            <td>{{ item.timestamp }}</td>
+            <td>{{ item.decision }}</td>
+            <td>{{ item.confidence }}%</td>
+            <td>{{ item.applicant_summary['Income Type'] }}</td>
+            <td>{{ item.applicant_summary['Annual Income'] }}</td>
+            <td>{{ item.applicant_summary['Employment Years'] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+{% endblock %}

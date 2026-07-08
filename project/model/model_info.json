@@ -1,0 +1,69 @@
+{
+  "best_model": "Random Forest",
+  "all_results": {
+    "Logistic Regression": {
+      "accuracy": 0.775,
+      "precision": 0.7938,
+      "recall": 0.8833,
+      "f1_score": 0.8362,
+      "confusion_matrix": [
+        [
+          241,
+          179
+        ],
+        [
+          91,
+          689
+        ]
+      ]
+    },
+    "Decision Tree": {
+      "accuracy": 0.7442,
+      "precision": 0.7697,
+      "recall": 0.8654,
+      "f1_score": 0.8147,
+      "confusion_matrix": [
+        [
+          218,
+          202
+        ],
+        [
+          105,
+          675
+        ]
+      ]
+    },
+    "Random Forest": {
+      "accuracy": 0.7733,
+      "precision": 0.7854,
+      "recall": 0.8962,
+      "f1_score": 0.8371,
+      "confusion_matrix": [
+        [
+          229,
+          191
+        ],
+        [
+          81,
+          699
+        ]
+      ]
+    },
+    "XGBoost": {
+      "accuracy": 0.77,
+      "precision": 0.7944,
+      "recall": 0.8718,
+      "f1_score": 0.8313,
+      "confusion_matrix": [
+        [
+          244,
+          176
+        ],
+        [
+          100,
+          680
+        ]
+      ]
+    }
+  }
+}

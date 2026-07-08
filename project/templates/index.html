@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Home - Credit Card Approval Predictor{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <h1>Automated Credit Card Approval Prediction</h1>
+    <p>
+        This system uses machine learning to instantly predict whether a credit card
+        application is likely to be <strong>Approved</strong> or <strong>Rejected</strong>,
+        based on financial and demographic factors — helping banks screen applications
+        faster and helping customers understand their eligibility before applying.
+    </p>
+    <a class="cta-button" href="{{ url_for('predict') }}">Check Eligibility Now →</a>
+</section>
+
+<section class="model-summary">
+    <h2>Model Performance Summary</h2>
+    <p class="best-model">
+        Best performing model: <strong>{{ model_info.best_model }}</strong>
+    </p>
+    <div class="model-cards">
+        {% for name, metrics in model_info.all_results.items() %}
+        <div class="model-card {% if name == model_info.best_model %}best{% endif %}">
+            <h3>{{ name }}</h3>
+            <ul>
+                <li>Accuracy: <strong>{{ (metrics.accuracy * 100) | round(2) }}%</strong></li>
+                <li>Precision: <strong>{{ (metrics.precision * 100) | round(2) }}%</strong></li>
+                <li>Recall: <strong>{{ (metrics.recall * 100) | round(2) }}%</strong></li>
+                <li>F1-Score: <strong>{{ (metrics.f1_score * 100) | round(2) }}%</strong></li>
+            </ul>
+            {% if name == model_info.best_model %}<span class="badge">✓ Deployed</span>{% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div class="step"><span>1</span> Applicant enters financial &amp; demographic details</div>
+        <div class="step"><span>2</span> Data is preprocessed and scaled the same way as training data</div>
+        <div class="step"><span>3</span> The trained ML model predicts Approval or Rejection instantly</div>
+        <div class="step"><span>4</span> Result &amp; confidence score are shown, and saved to history</div>
+    </div>
+</section>
+
+{% endblock %}
